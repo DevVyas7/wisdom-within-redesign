@@ -7,6 +7,8 @@ import nlpCert from "@/assets/nlp-cert.png";
 import reikiCert from "@/assets/reiki-cert.png";
 import reikiMasterCert from "@/assets/reiki-master-cert.png";
 import logoClean from "@/assets/logo-clean.png";
+import serviceNlpImage from "@/assets/service-nlp.jpg";
+import serviceCoachingImage from "@/assets/service-life-coaching.jpg";
 const heroVideo = "/hero-video.mp4";
 const heroGif = "/hero-video.gif";
 const garbhasanskarHero = "/images/client-updates/garbhasanskar-hero.jpg";
@@ -21,11 +23,11 @@ const awardVedicResearchIama = "/images/client-updates/award-vedic-research-iama
 const awardExcellenceVedicResearch = "/images/client-updates/award-excellence-vedic-research.jpg";
 const awardMedalOfHonour = "/images/client-updates/award-medal-of-honour.jpg";
 
-const certNlpPractitioner = "/images/certificates/Certificate_NLP_pract_BC_PR.jpg";
-const certVedicReikiL1 = "/images/certificates/L1-Priya Ranjan Sahu.png";
-const certVedicReikiL2 = "/images/certificates/L2-Certificate_Priya Ranjan Sahu.jpg";
-const certVedicReikiL3 = "/images/certificates/L3-Priya Ranjan Sahu.png";
-const certReikiMasterRishikesh = "/images/certificates/Master Certificate.jpg";
+const certNlpPractitioner = "/images/certificates/nlp-practitioner-cert.jpg";
+const certVedicReikiL1 = "/images/certificates/vedic-reiki-level-1.png";
+const certVedicReikiL2 = "/images/certificates/vedic-reiki-level-2.jpg";
+const certVedicReikiL3 = "/images/certificates/vedic-reiki-level-3.jpg";
+const certReikiMasterRishikesh = "/images/certificates/reiki-master-rishikesh.jpg";
 const certGarbhsanskar = "/images/certificates/certificate-garbhsanskar.jpg";
 
 const founder = { url: "/images/client-updates/founder-phd-convocation.jpg" };
@@ -37,7 +39,7 @@ export const assets = {
   founderConvocation: founder.url,
   book: book.url,
   yoga,
-  nlp,
+  nlp: serviceNlpImage,
   reiki: reikiHealing,
   reikiHealing,
   reikiChakra,
@@ -58,7 +60,7 @@ export const assets = {
   certVedicReikiL3,
   certReikiMasterRishikesh,
   certGarbhsanskar,
-  coaching,
+  coaching: serviceCoachingImage,
   nlpCert,
   reikiCert,
   reikiMasterCert,
@@ -564,10 +566,8 @@ export const videoTestimonials: VideoTestimonial[] = [
   }
 ];
 
-const serviceNlpImage = encodeURI("/service images/NLP IMG.jpg");
 const serviceReikiImage = reikiHealing;
 const serviceGarbhsanskarImage = garbhasanskarHero;
-const serviceCoachingImage = encodeURI("/service images/LIFE & HIGH PERFORMANCE IMG.jpg");
 const serviceAuraImage = reikiChakra;
 
 export interface ServicePackage {
