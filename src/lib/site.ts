@@ -583,7 +583,7 @@ export interface ServicePackage {
   paymentUrl?: string;
 }
 
-export const paymentConfig = {
+export const paymentConfig = Object.freeze({
   merchantName: "The Wisdom Bharat",
   beneficiaryName: "PRIYA RANJAN SAHU",
   primaryUpiId: "thewisdombharat561576.rzp@rxairtel", // Official Razorpay Merchant VPA from QR
@@ -591,21 +591,21 @@ export const paymentConfig = {
   mcc: "7298", // Health & Personal Wellness services
   qrImage: "/images/payments/razorpay-upi-qr.jpg",
   // Strict domain allowlist to prevent arbitrary redirects
-  allowedDomains: [
+  allowedDomains: Object.freeze([
     "pages.razorpay.com",
     "rzp.io",
     "api.razorpay.com",
     "thewisdombharat.com",
-  ],
+  ]),
   // Master payment URLs (can be populated with direct Razorpay payment page URLs)
-  urls: {
+  urls: Object.freeze({
     "introductory-session": "",
     "basic-healing": "",
     "deep-healing": "",
     "pro-healing": "",
     "consultation": "",
-  } as Record<string, string>,
-};
+  } as Record<string, string>),
+});
 
 /**
  * Generates an audit session token for payment tracking

@@ -3,7 +3,7 @@ import { Copy, Check, MessageCircle, ArrowRight, ShieldCheck, CheckCircle2 } fro
 import { QRCodeSVG } from "qrcode.react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { whatsappUrl, whatsappNumber } from "@/lib/site";
+import { whatsappUrl, whatsappNumber, paymentConfig } from "@/lib/site";
 
 export interface PayableItem {
   id: string;
@@ -40,8 +40,8 @@ export function PaymentGatewayModal({ isOpen, onClose, item }: PaymentGatewayMod
 
   if (!item) return null;
 
-  const upiId = "9692117171@cnrb";
-  const payeeName = "PRIYA RANJAN SAHU";
+  const upiId = paymentConfig.secondaryUpiId;
+  const payeeName = paymentConfig.beneficiaryName;
 
   // Dynamic UPI URI containing the exact amount - locks in the price on scan!
   const note = `The Wisdom Bharat - ${item.name.slice(0, 30)}`;
@@ -189,6 +189,13 @@ export function PaymentGatewayModal({ isOpen, onClose, item }: PaymentGatewayMod
               )}
             </span>
           </button>
+
+          {/* Tamper-Proof Verification Notice */}
+          <div className="w-full mt-0.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-center">
+            <p className="text-[10.5px] text-emerald-800 dark:text-emerald-300 font-medium leading-tight">
+              🛡️ <strong>Bank Payee Verification:</strong> In your UPI app, verify payee appears as <strong>{payeeName}</strong> before entering PIN.
+            </p>
+          </div>
         </div>
 
         {/* Direct Google Pay Action Button */}
