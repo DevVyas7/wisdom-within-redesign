@@ -85,6 +85,26 @@ export function ServicePackagesSection() {
   );
 }
 
+export function HolisticDisclaimer({ serviceName }: { serviceName: string }) {
+  return (
+    <section className="py-6 bg-muted/20 border-b border-border/50">
+      <div className="container-wide">
+        <div className="max-w-4xl mx-auto p-3.5 sm:p-4 bg-background border border-primary/25 border-l-4 border-l-primary rounded-[2px] flex items-start gap-3 shadow-xs">
+          <ShieldCheck size={20} className="text-primary shrink-0 mt-0.5" />
+          <div className="text-xs text-muted-foreground leading-relaxed">
+            <span className="font-bold text-foreground block mb-0.5 uppercase tracking-wider text-[11px]">
+              Important Holistic Wellness Disclaimer
+            </span>
+            <p>
+              {serviceName} is a holistic wellness, spiritual and personal-development program. Reiki, aura-related assessments, chakra practices, NLP and meditation are not medical diagnostic or treatment methods. They do not replace professional medical or mental healthcare.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 type FaqEntry = { readonly q: string; readonly a: string };
 
 export function FaqList({
@@ -197,7 +217,7 @@ export function HomePage() {
 </>; }
 export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) { return <div className="page-header"><div className="container-wide"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{intro && <p>{intro}</p>}</div></div>; }
 export function AboutPage() { return <><PageHeader eyebrow="ABOUT THE WISDOM BHARAT" title="An invitation to grow from within." intro="A personal approach to mind, energy and conscious living with Dr. Priya Ranjan Sahu."/><section className="section-pad"><div className="container-wide editorial-split"><div className="editorial-photo"><img src={assets.founder} alt="Dr. Priya Ranjan Sahu, founder of The Wisdom Bharat"/><span className="image-caption mt-3 block">DR. PRIYA RANJAN SAHU · FOUNDER</span></div><div className="editorial-copy"><span className="eyebrow">MEET THE FOUNDER</span><h2>Dr. Priya Ranjan Sahu</h2><p className="text-primary font-semibold tracking-wider text-xs uppercase mb-4">Founder · Author · Life Coach PR</p><p>Dr. Priya Ranjan Sahu, also known as Life Coach PR, is the founder of The Wisdom Bharat. His work brings together NLP, Reiki, Garbhsanskar and life and high performance coaching.</p><p>Dr. Priya Ranjan Sahu is an author, certified NLP practitioner, Reiki Master and Garbhsanskar guide. He is the author of <em>Awaken Your Ultimate High Performance System</em>.</p><blockquote>&ldquo;Healing is not magic, it&apos;s inner alignment.&rdquo;</blockquote><ActionLink>Book a Consultation</ActionLink></div></div></section><CertificationsSection /><AwardsSection /><section className="section-pad achievements-section"><div className="container-wide achievements-layout"><div><span className="eyebrow">THE FOUNDER’S JOURNEY</span><h2>Experience &amp; practice.</h2><p>Authentic credentials and qualifications held by Dr. Priya Ranjan Sahu across mind, energy and conscious living practices.</p></div><div className="achievements-list">{founderAchievements.map((achievement,i)=><div className="achievement" key={achievement.label}><span className="achievement-number">0{i+1}</span><div><h3>{achievement.label}</h3><p>{achievement.detail}</p></div></div>)}</div></div></section><section className="section-pad alternate"><div className="container-wide narrow-centered"><SectionHeading eyebrow="OUR OUTLOOK" title="When parents are awakened, the next generation is enlightened." centered/><p>The Wisdom Bharat’s vision is to help individuals and families approach life with more awareness, emotional balance and intention.</p></div></section><BottomCTA/></>; }
-export function ServicesPage() { return <><PageHeader eyebrow="OUR OFFERINGS" title="Find your path forward." intro="Five distinct practices, each with space to meet you where you are."/><section className="section-pad"><div className="container-wide"><ServiceCards/></div></section><BottomCTA/></>; }
+export function ServicesPage() { return <><PageHeader eyebrow="OUR OFFERINGS" title="Find your path forward." intro="Five distinct practices, each with space to meet you where you are."/><section className="section-pad"><div className="container-wide"><ServiceCards/></div></section><HolisticDisclaimer serviceName="The Wisdom Bharat's wellness offerings" /><BottomCTA/></>; }
 export function ServicePage({ index }: { index: number }) { 
   const s = services[index] as any; 
   if (!s) return null; 
@@ -205,7 +225,9 @@ export function ServicePage({ index }: { index: number }) {
   return <><section className="service-hero"><div className="container-wide service-hero-grid"><div><span className="eyebrow">{s.eyebrow} &bull; THE WISDOM BHARAT</span><h1>{s.title}</h1><p>{s.summary}</p><ActionLink>Book a Consultation</ActionLink></div><img src={s.image} alt={s.title + " practice"} width={isReiki ? 1024 : 1024} height={isReiki ? 682 : 768} className={isReiki ? "max-w-[480px] lg:ml-auto !h-auto aspect-[3/2] object-cover object-center" : ""}/></div></section>
   <section className="section-pad"><div className="container-wide detail-layout"><div><span className="eyebrow">THE PRACTICE</span><h3 className="text-2xl md:text-3xl lg:text-4xl leading-snug font-display text-foreground mt-4">{s.introQuote || "A space to begin."}</h3>{s.closingQuote && <p className="text-[var(--gold)] font-display text-2xl md:text-3xl mt-8 italic">"{s.closingQuote}"</p>}{isReiki && <figure className="mt-8 max-w-[380px] overflow-hidden border-b-4 border-primary bg-card"><img src={assets.reikiChakra} alt="Woman receiving chakra healing with colourful energy points during a Reiki session" width={800} height={600} loading="lazy" className="w-full aspect-[4/3] object-cover object-center block"/></figure>}</div><div><div className="prose prose-lg text-muted-foreground mb-12">{s.fullDescription ? s.fullDescription.map((p: string, i: number) => <p key={i} className="mb-6 leading-[1.8] text-[17px]">{p}</p>) : <p className="lead">{s.detail}</p>}</div><div className="point-list">{s.points.map((p: string) => <div key={p}><Check size={18}/><span>{p}</span></div>)}</div><p className="medical-note mt-12">These services are not a substitute for medical treatment.</p></div></div></section>
   <ServicePackagesSection />
-  <section className="section-pad alternate"><div className="container-wide"><div className="section-top"><SectionHeading eyebrow="EXPLORE MORE" title="Other ways to grow."/></div><div className="related-links">{services.filter((_,i) => i!==index).map(other => <Link key={other.slug} to={other.slug}>{other.title}<ArrowRight size={18}/></Link>)}</div></div></section><BottomCTA/></>; 
+  <section className="section-pad alternate"><div className="container-wide"><div className="section-top"><SectionHeading eyebrow="EXPLORE MORE" title="Other ways to grow."/></div><div className="related-links">{services.filter((_,i) => i!==index).map(other => <Link key={other.slug} to={other.slug}>{other.title}<ArrowRight size={18}/></Link>)}</div></div></section>
+  <HolisticDisclaimer serviceName={s.title} />
+  <BottomCTA/></>; 
 }
 export function GarbhaSanskarPage() {
   const { hero, whatIs, approach, whoCanJoin, experience, whyChooseUs } = garbhaSanskarContent;
@@ -505,6 +527,8 @@ export function GarbhaSanskarPage() {
           <FaqList items={garbhaSanskarFaqs} />
         </div>
       </section>
+
+      <HolisticDisclaimer serviceName="Garbhsanskar" />
 
       <BottomCTA />
     </>
@@ -839,21 +863,6 @@ export function AuraPage() {
         </div>
       </section>
 
-      {/* SECTION 9: DISCLAIMER */}
-      <section className="py-6 bg-muted/20 border-b border-border/50">
-        <div className="container-wide">
-          <div className="max-w-4xl mx-auto p-3.5 sm:p-4 bg-background border border-primary/25 border-l-4 border-l-primary rounded-[2px] flex items-start gap-3 shadow-xs">
-            <ShieldCheck size={20} className="text-primary shrink-0 mt-0.5" />
-            <div className="text-xs text-muted-foreground leading-relaxed">
-              <span className="font-bold text-foreground block mb-0.5 uppercase tracking-wider text-[11px]">
-                Important Holistic Wellness Disclaimer
-              </span>
-              <p>{disclaimer}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* SECTION 8: BEGIN YOUR AURA JOURNEY (CTA SECTION) */}
       <section className="py-12 md:py-14 bg-[var(--dark-surface)] text-[var(--dark-text)]">
         <div className="container-wide max-w-3xl mx-auto px-4 text-center">
@@ -929,6 +938,9 @@ export function AuraPage() {
           </div>
         </div>
       </section>
+
+      {/* DISCLAIMER */}
+      <HolisticDisclaimer serviceName="AURA Energy Scanning" />
 
       <BottomCTA />
     </>
@@ -1085,19 +1097,7 @@ export function AuraPackagesPage() {
       </section>
 
       {/* DISCLAIMER */}
-      <section className="py-6 bg-muted/20 border-b border-border/50">
-        <div className="container-wide">
-          <div className="max-w-4xl mx-auto p-3.5 sm:p-4 bg-background border border-primary/25 border-l-4 border-l-primary rounded-[2px] flex items-start gap-3 shadow-xs">
-            <ShieldCheck size={20} className="text-primary shrink-0 mt-0.5" />
-            <div className="text-xs text-muted-foreground leading-relaxed">
-              <span className="font-bold text-foreground block mb-0.5 uppercase tracking-wider text-[11px]">
-                Important Holistic Wellness Disclaimer
-              </span>
-              <p>{auraContent.disclaimer}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HolisticDisclaimer serviceName="AURA Energy Scanning" />
 
       <PaymentGatewayModal
         isOpen={!!selectedPackage}
