@@ -76,7 +76,7 @@ export function PaymentGatewayModal({ isOpen, onClose, item }: PaymentGatewayMod
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-[375px] sm:max-w-[385px] w-[92vw] p-0 border border-border/70 shadow-2xl bg-card rounded-3xl overflow-hidden focus:outline-none">
+      <DialogContent className="max-w-[375px] sm:max-w-[385px] w-[92vw] max-h-[92vh] overflow-y-auto p-0 border border-border/70 shadow-2xl bg-card rounded-2xl sm:rounded-3xl focus:outline-none">
         {/* Top Header with Trust Badge - Centered */}
         <DialogHeader className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-5 pt-4 pb-2 text-center sm:text-center items-center justify-center">
           <div className="flex items-center justify-center w-full">

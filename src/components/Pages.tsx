@@ -207,16 +207,212 @@ export function HomePage() {
     </div>
   </section>
   <section className="section-pad services-section"><div className="container-wide"><div className="section-top"><SectionHeading eyebrow="OUR OFFERINGS" title="Five paths. One intention." description="Find the support that speaks to where you are right now."/><Link to="/services" className="text-link">View all services <ArrowRight size={17}/></Link></div><ServiceCards/></div></section>
-  <section className="founder-band"><div className="container-wide founder-layout"><div className="founder-image-wrap"><img src={assets.founder} alt="Dr. Priya Ranjan Sahu, founder of The Wisdom Bharat" loading="lazy"/><span className="image-caption">DR. PRIYA RANJAN SAHU · FOUNDER</span></div><div className="founder-copy"><span className="eyebrow">THE PERSON BEHIND THE PRACTICE</span><h2>Meet Dr. Priya Ranjan Sahu.</h2><p className="lead">“I believe every human has the power to heal, grow, and awaken their ultimate potential, physically, mentally, and spiritually.”</p><p>Dr. Priya Ranjan Sahu (popularly known as Life Coach PR) brings together NLP, Reiki, Garbhsanskar and life coaching in a practice centred on personal growth and conscious living.</p><ActionLink to="/about">More about Dr. Priya Ranjan Sahu</ActionLink></div></div></section>
+  <section className="founder-band section-pad founders-showcase-section">
+    <div className="container-wide">
+      <div className="founders-showcase-header">
+        <span className="eyebrow">THE MINDS BEHIND THE WISDOM BHARAT</span>
+        <h2>Meet Our Founders.</h2>
+        <p className="founders-showcase-intro">
+          A shared dedication to holistic well-being, personal transformation, and conscious living.
+        </p>
+      </div>
+
+      <div className="founders-showcase-grid">
+        {/* Card 1: Dr. Priya Ranjan Sahu */}
+        <div className="founder-showcase-card">
+          <div className="founder-image-wrap founder-showcase-image">
+            <img
+              src={assets.founder}
+              alt="Dr. Priya Ranjan Sahu, Founder of The Wisdom Bharat"
+              loading="lazy"
+              className="founder-photo-priya"
+            />
+            <span className="image-caption whitespace-nowrap">
+              DR. PRIYA RANJAN SAHU · FOUNDER
+            </span>
+          </div>
+          <div className="founder-showcase-copy">
+            <span className="founder-showcase-tag">Founder</span>
+            <h3 className="founder-showcase-name whitespace-nowrap">Dr. Priya Ranjan Sahu</h3>
+            <p className="founder-showcase-designation whitespace-nowrap">
+              Dr. Priya Ranjan Sahu — Founder
+            </p>
+            <p className="founder-showcase-quote">
+              “I believe every human has the power to heal, grow, and awaken their ultimate potential, physically, mentally, and spiritually.”
+            </p>
+            <p className="founder-showcase-bio">
+              Dr. Priya Ranjan Sahu (popularly known as Life Coach PR) brings together NLP, Reiki, Garbhsanskar and life coaching in a practice centred on personal growth and conscious living.
+            </p>
+            <div className="founder-showcase-action">
+              <Button asChild className="action-link light">
+                <Link to="/about" hash="dr-priya">
+                  Explore Dr. Priya&apos;s Practice <ArrowRight size={16} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 2: Dibyaranjan Mohanty */}
+        <div className="founder-showcase-card">
+          <div className="founder-image-wrap founder-showcase-image co-founder-frame">
+            <img
+              src={assets.coFounder}
+              alt="Dibyaranjan Mohanty, Co-Founder of The Wisdom Bharat"
+              loading="lazy"
+              className="founder-photo-dibyaranjan"
+            />
+            <span className="image-caption whitespace-nowrap">
+              DIBYARANJAN MOHANTY · CO-FOUNDER
+            </span>
+          </div>
+          <div className="founder-showcase-copy">
+            <span className="founder-showcase-tag">Co-Founder</span>
+            <h3 className="founder-showcase-name whitespace-nowrap">Dibyaranjan Mohanty</h3>
+            <p className="founder-showcase-designation whitespace-nowrap">
+              Dibyaranjan Mohanty — Co-Founder
+            </p>
+            <p className="founder-showcase-bio">
+              The visionary mind behind the concept and original idea of The Wisdom Bharat, Dibyaranjan Mohanty is the backbone of the organisation. His vision, ideas and foundational contribution played a significant role in shaping TWB into a platform dedicated to holistic well-being, personal growth and conscious living. His belief in the vision continues to be an integral part of The Wisdom Bharat&apos;s journey.
+            </p>
+            <div className="founder-showcase-action">
+              <Button asChild className="action-link light">
+                <Link to="/about" hash="dibyaranjan">
+                  Read Founding Story <ArrowRight size={16} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section className="section-pad garbh-highlight"><div className="container-wide highlight-layout"><div><span className="eyebrow">CONSCIOUS BEGINNINGS</span><h2>A thoughtful beginning for the journey ahead.</h2><p>Garbhsanskar offers parents a way to connect with themselves and each other from pre conception through pregnancy, drawing on reflection, affirmations, sound and ancient Indian wisdom.</p><Button asChild variant="outline" className="outline-link"><Link to="/services/garbhsanskar">Explore Garbhsanskar <ArrowRight size={16}/></Link></Button></div><img src={assets.garbhsanskar} alt="Pregnant couple meditating together representing Garbha Sanskar" loading="lazy" width={1024} height={682} className="object-cover object-center"/></div></section>
   <section className="section-pad programs-section"><div className="container-wide programs-layout"><div className="programs-intro"><SectionHeading eyebrow="DEEPER WORK" title="Explore our programs." description="Different ways to make space for sustained growth."/><Link to="/programs" className="text-link">All programs <ArrowRight size={17}/></Link></div><div className="program-index">{programs.map((p,i) => <Link to="/programs" className="program-index-link" key={p.title}><span className="program-index-number">0{i+1}</span><h3>{p.title}</h3><span className="program-index-arrow"><ArrowRight size={20} aria-hidden="true"/></span></Link>)}</div></div></section>
-  <section className="book-band"><div className="container-wide book-layout"><div className="book-photo"><img src={assets.book} alt="Cover of Awaken Your Ultimate High Performance System by Dr. Priya Ranjan Sahu" loading="lazy"/></div><div className="book-copy"><span className="eyebrow">THE BOOK · BY DR. PRIYA RANJAN SAHU</span><h2>Awaken Your Ultimate High Performance System</h2><p>An invitation to rethink mindset, habits and energy alignment, and create a more purposeful way to perform and live.</p><ActionLink to="/the-book">Discover the book</ActionLink></div></div></section>
+  <section className="book-band"><div className="container-wide book-layout"><div className="book-photo"><img src={assets.book} alt="Cover of Awaken Your Ultimate High Performance System by Dr. Priya Ranjan Sahu" loading="lazy"/></div><div className="book-copy"><span className="eyebrow">THE BOOK · BY <span className="whitespace-nowrap">DR. PRIYA RANJAN SAHU</span></span><h2>Awaken Your Ultimate High Performance System</h2><p>An invitation to rethink mindset, habits and energy alignment, and create a more purposeful way to perform and live.</p><ActionLink to="/the-book">Discover the book</ActionLink></div></div></section>
   <HomepageStories />
   <section className="section-pad process-section"><div className="container-wide"><SectionHeading eyebrow="HOW IT WORKS" title="A simple place to start."/><div className="steps-grid"><div><span>01</span><h3>Explore</h3><p>Read about our five offerings and find what resonates.</p></div><div><span>02</span><h3>Connect</h3><p>Book a consultation or get in touch with your questions.</p></div><div><span>03</span><h3>Begin</h3><p>Discuss a direction that feels right for you.</p></div></div></div></section>
   <section id="faq" className="section-pad faq-section"><div className="container-wide space-y-10"><SectionHeading eyebrow="GOOD TO KNOW" title="A few questions, answered."/><FaqList items={faqs} columns={2}/></div></section><BottomCTA/>
 </>; }
 export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) { return <div className="page-header"><div className="container-wide"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{intro && <p>{intro}</p>}</div></div>; }
-export function AboutPage() { return <><PageHeader eyebrow="ABOUT THE WISDOM BHARAT" title="An invitation to grow from within." intro="A personal approach to mind, energy and conscious living with Dr. Priya Ranjan Sahu."/><section className="section-pad"><div className="container-wide editorial-split"><div className="editorial-photo"><img src={assets.founder} alt="Dr. Priya Ranjan Sahu, founder of The Wisdom Bharat"/><span className="image-caption mt-3 block">DR. PRIYA RANJAN SAHU · FOUNDER</span></div><div className="editorial-copy"><span className="eyebrow">MEET THE FOUNDER</span><h2>Dr. Priya Ranjan Sahu</h2><p className="text-primary font-semibold tracking-wider text-xs uppercase mb-4">Founder · Author · Life Coach PR</p><p>Dr. Priya Ranjan Sahu, also known as Life Coach PR, is the founder of The Wisdom Bharat. His work brings together NLP, Reiki, Garbhsanskar and life and high performance coaching.</p><p>Dr. Priya Ranjan Sahu is an author, certified NLP practitioner, Reiki Master and Garbhsanskar guide. He is the author of <em>Awaken Your Ultimate High Performance System</em>.</p><blockquote>&ldquo;Healing is not magic, it&apos;s inner alignment.&rdquo;</blockquote><ActionLink>Book a Consultation</ActionLink></div></div></section><CertificationsSection /><AwardsSection /><section className="section-pad achievements-section"><div className="container-wide achievements-layout"><div><span className="eyebrow">THE FOUNDER’S JOURNEY</span><h2>Experience &amp; practice.</h2><p>Authentic credentials and qualifications held by Dr. Priya Ranjan Sahu across mind, energy and conscious living practices.</p></div><div className="achievements-list">{founderAchievements.map((achievement,i)=><div className="achievement" key={achievement.label}><span className="achievement-number">0{i+1}</span><div><h3>{achievement.label}</h3><p>{achievement.detail}</p></div></div>)}</div></div></section><section className="section-pad alternate"><div className="container-wide narrow-centered"><SectionHeading eyebrow="OUR OUTLOOK" title="When parents are awakened, the next generation is enlightened." centered/><p>The Wisdom Bharat’s vision is to help individuals and families approach life with more awareness, emotional balance and intention.</p></div></section><BottomCTA/></>; }
+export function AboutPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="ABOUT THE WISDOM BHARAT"
+        title="An invitation to grow from within."
+        intro="A personal approach to mind, energy and conscious living, founded by Dr. Priya Ranjan Sahu and Dibyaranjan Mohanty."
+      />
+      <section id="leadership" className="section-pad">
+        <div className="container-wide">
+          <div className="mb-12 md:mb-16">
+            <SectionHeading
+              eyebrow="FOUNDING LEADERSHIP"
+              title="The People Behind The Wisdom Bharat"
+              description="The visionary leadership and authentic healing practice guiding The Wisdom Bharat's mission for conscious, purposeful living."
+            />
+          </div>
+          <div className="space-y-16 md:space-y-24">
+            {/* Profile 1: Dr. Priya Ranjan Sahu */}
+            <div id="dr-priya" className="editorial-split items-center scroll-mt-28">
+              <div className="editorial-photo relative">
+                <div className="founder-image-wrap editorial-frame">
+                  <img
+                    src={assets.founder}
+                    alt="Dr. Priya Ranjan Sahu, founder of The Wisdom Bharat"
+                    loading="lazy"
+                    className="founder-photo-priya"
+                  />
+                  <span className="image-caption whitespace-nowrap">
+                    DR. PRIYA RANJAN SAHU · FOUNDER
+                  </span>
+                </div>
+              </div>
+              <div className="editorial-copy">
+                <span className="eyebrow">FOUNDER</span>
+                <h2 className="whitespace-nowrap">Dr. Priya Ranjan Sahu</h2>
+                <p className="text-primary font-semibold tracking-wider text-xs uppercase mb-4 whitespace-nowrap">
+                  Dr. Priya Ranjan Sahu — Founder
+                </p>
+                <p>
+                  Dr. Priya Ranjan Sahu, also known as Life Coach PR, is the founder of The Wisdom Bharat. His work brings together NLP, Reiki, Garbhsanskar and life and high performance coaching.
+                </p>
+                <p>
+                  Dr. Priya Ranjan Sahu is an author, certified NLP practitioner, Reiki Master and Garbhsanskar guide. He is the author of <em>Awaken Your Ultimate High Performance System</em>.
+                </p>
+                <blockquote>&ldquo;Healing is not magic, it&apos;s inner alignment.&rdquo;</blockquote>
+                <ActionLink to="/book-consultation">Book a Consultation</ActionLink>
+              </div>
+            </div>
+
+            {/* Profile 2: Dibyaranjan Mohanty */}
+            <div id="dibyaranjan" className="editorial-split editorial-split-reverse items-center pt-12 md:pt-16 border-t border-border/70 scroll-mt-28">
+              <div className="editorial-photo relative">
+                <div className="founder-image-wrap editorial-frame co-founder-frame">
+                  <img
+                    src={assets.coFounder}
+                    alt="Dibyaranjan Mohanty, Co-Founder of The Wisdom Bharat"
+                    loading="lazy"
+                    className="founder-photo-dibyaranjan"
+                  />
+                  <span className="image-caption whitespace-nowrap">
+                    DIBYARANJAN MOHANTY · CO-FOUNDER
+                  </span>
+                </div>
+              </div>
+              <div className="editorial-copy">
+                <span className="eyebrow">CO-FOUNDER</span>
+                <h2 className="whitespace-nowrap">Dibyaranjan Mohanty</h2>
+                <p className="text-primary font-semibold tracking-wider text-xs uppercase mb-4 whitespace-nowrap">
+                  Dibyaranjan Mohanty — Co-Founder
+                </p>
+                <p>
+                  The visionary mind behind the concept and original idea of The Wisdom Bharat, Dibyaranjan Mohanty is the backbone of the organisation.
+                </p>
+                <p>
+                  His vision, ideas and foundational contribution played a significant role in shaping TWB into a platform dedicated to holistic well-being, personal growth and conscious living. His belief in the vision continues to be an integral part of The Wisdom Bharat&apos;s journey.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <CertificationsSection />
+      <AwardsSection />
+      <section className="section-pad achievements-section">
+        <div className="container-wide achievements-layout">
+          <div>
+            <span className="eyebrow">THE FOUNDER’S JOURNEY</span>
+            <h2>Experience &amp; practice.</h2>
+            <p>Authentic credentials and qualifications held by Dr. Priya Ranjan Sahu across mind, energy and conscious living practices.</p>
+          </div>
+          <div className="achievements-list">
+            {founderAchievements.map((achievement, i) => (
+              <div className="achievement" key={achievement.label}>
+                <span className="achievement-number">0{i + 1}</span>
+                <div>
+                  <h3>{achievement.label}</h3>
+                  <p>{achievement.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section-pad alternate">
+        <div className="container-wide narrow-centered">
+          <SectionHeading
+            eyebrow="OUR OUTLOOK"
+            title="When parents are awakened, the next generation is enlightened."
+            centered
+          />
+          <p>The Wisdom Bharat’s vision is to help individuals and families approach life with more awareness, emotional balance and intention.</p>
+        </div>
+      </section>
+      <BottomCTA />
+    </>
+  );
+}
 export function ServicesPage() { return <><PageHeader eyebrow="OUR OFFERINGS" title="Find your path forward." intro="Five distinct practices, each with space to meet you where you are."/><section className="section-pad"><div className="container-wide"><ServiceCards/></div></section><HolisticDisclaimer serviceName="The Wisdom Bharat's wellness offerings" /><BottomCTA/></>; }
 export function ServicePage({ index }: { index: number }) { 
   const s = services[index] as any; 
@@ -374,7 +570,7 @@ export function GarbhaSanskarPage() {
                 alt="Dr. Priya Ranjan Sahu, founder of The Wisdom Bharat"
                 loading="lazy"
               />
-              <span className="image-caption mt-3 block">DR. PRIYA RANJAN SAHU · FOUNDER</span>
+              <span className="image-caption mt-3 block whitespace-nowrap">DR. PRIYA RANJAN SAHU · FOUNDER</span>
             </div>
             <div className="editorial-copy">
               <span className="eyebrow">THE GUIDANCE</span>
@@ -398,7 +594,7 @@ export function GarbhaSanskarPage() {
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground font-mono">
-                Verified Practitioner Credentials &bull; Dr. Priya Ranjan Sahu
+                Verified Practitioner Credentials &bull; <span className="whitespace-nowrap">Dr. Priya Ranjan Sahu</span>
               </p>
             </div>
 
@@ -797,7 +993,7 @@ export function AuraPage() {
                 className="w-full aspect-[4/5] object-cover object-[50%_46%] block"
               />
             </div>
-            <span className="text-center text-[11px] font-mono tracking-wider text-muted-foreground uppercase mt-2.5 block">
+            <span className="text-center text-[11px] font-mono tracking-wider text-muted-foreground uppercase mt-2.5 block whitespace-nowrap">
               DR. PRIYA RANJAN SAHU &bull; FOUNDER
             </span>
           </div>
@@ -1139,7 +1335,7 @@ export function ProgramsPage() {
     </>
   );
 }
-export function BookPage() { return <><PageHeader eyebrow="THE BOOK" title="Ideas for a more intentional life."/><section className="section-pad"><div className="container-wide editorial-split book-page-layout"><div className="book-page-photo"><img src={assets.book} alt="Awaken Your Ultimate High Performance System by Dr. Priya Ranjan Sahu book cover"/></div><div className="editorial-copy"><span className="eyebrow">BY DR. PRIYA RANJAN SAHU</span><h2>Awaken Your Ultimate High Performance System</h2><p>A guide to exploring mindset, habits and energy alignment. In the book, Dr. Priya Ranjan Sahu (Life Coach PR) draws from NLP and ancient wisdom to consider high performance alongside balance and purpose.</p><ExternalButton href={bookUrl}>View on Amazon</ExternalButton></div></div></section><BottomCTA/></>; }
+export function BookPage() { return <><PageHeader eyebrow="THE BOOK" title="Ideas for a more intentional life."/><section className="section-pad"><div className="container-wide editorial-split book-page-layout"><div className="book-page-photo"><img src={assets.book} alt="Awaken Your Ultimate High Performance System by Dr. Priya Ranjan Sahu book cover"/></div><div className="editorial-copy"><span className="eyebrow whitespace-nowrap">BY DR. PRIYA RANJAN SAHU</span><h2>Awaken Your Ultimate High Performance System</h2><p>A guide to exploring mindset, habits and energy alignment. In the book, Dr. Priya Ranjan Sahu (Life Coach PR) draws from NLP and ancient wisdom to consider high performance alongside balance and purpose.</p><ExternalButton href={bookUrl}>View on Amazon</ExternalButton></div></div></section><BottomCTA/></>; }
 
 function WhatsAppIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
@@ -1406,7 +1602,7 @@ export function BookingPage() {
                   <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase block mb-1">
                     Direct Consultation
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-foreground">
+                  <h3 className="font-display text-2xl font-bold text-foreground whitespace-nowrap">
                     Dr. Priya Ranjan Sahu
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -2644,7 +2840,7 @@ function VideoTestimonialsCarousel() {
               </div>
 
               {/* Client Name */}
-              <h3 className="font-display text-xl sm:text-2xl md:text-[26px] text-foreground font-medium tracking-tight mb-1">
+              <h3 className="font-display text-xl sm:text-2xl md:text-[26px] text-foreground font-medium tracking-tight mb-1 whitespace-nowrap">
                 {currentVideo.name}
               </h3>
 
@@ -3014,7 +3210,7 @@ function GoogleReviewsCarousel() {
                         loading="lazy"
                       />
                       <div className="min-w-0">
-                        <p className="font-semibold text-xs text-foreground truncate leading-tight">
+                        <p className="font-semibold text-xs text-foreground truncate leading-tight whitespace-nowrap">
                           {item.reviewerName}
                         </p>
                         <p className="text-[10px] sm:text-[11px] text-muted-foreground truncate leading-tight mt-0.5">
@@ -3082,7 +3278,7 @@ function GoogleReviewsCarousel() {
                 className="w-12 h-12 rounded-full object-cover border border-border shrink-0 shadow-xs"
               />
               <div>
-                <h4 className="font-semibold text-base text-foreground">{selectedReview.reviewerName}</h4>
+                <h4 className="font-semibold text-base text-foreground whitespace-nowrap">{selectedReview.reviewerName}</h4>
                 <div className="flex items-center gap-2 mt-0.5">
                   <div className="flex gap-0.5">
                     {[...Array(5)].map((_, i) => (

@@ -31,12 +31,14 @@ const certReikiMasterRishikesh = "/images/certificates/reiki-master-rishikesh.jp
 const certGarbhsanskar = "/images/certificates/certificate-garbhsanskar.jpg";
 
 const founder = { url: "/images/client-updates/founder-phd-convocation.jpg" };
+const coFounder = { url: "/images/client-updates/co-founder-dibyaranjan-mohanty.jpg" };
 const book = { url: "https://img1.wsimg.com/isteam/ip/f781fbeb-6590-4b29-9a04-a94f51cadf95/BookCover.jpg" };
 
 export const assets = {
   logo: logoClean,
   founder: founder.url,
   founderConvocation: founder.url,
+  coFounder: coFounder.url,
   book: book.url,
   yoga,
   nlp: serviceNlpImage,
@@ -81,6 +83,33 @@ export const socialLinks = {
   youtube: "https://www.youtube.com/@thewisdombharat",
 } as const;
 export const bookUrl = "https://www.amazon.in/Awaken-Your-Ultimate-High-Performance-System/dp/B0CCMG3717";
+
+export const founderProfile = {
+  name: "Dr. Priya Ranjan Sahu",
+  designation: "Founder",
+  badge: "DR. PRIYA RANJAN SAHU · FOUNDER",
+  quote: "“Healing is not magic, it's inner alignment.”",
+  lead: "“I believe every human has the power to heal, grow, and awaken their ultimate potential, physically, mentally, and spiritually.”",
+  bio: "Dr. Priya Ranjan Sahu (popularly known as Life Coach PR) brings together NLP, Reiki, Garbhsanskar and life coaching in a practice centred on personal growth and conscious living.",
+  paragraphs: [
+    "Dr. Priya Ranjan Sahu, also known as Life Coach PR, is the founder of The Wisdom Bharat. His work brings together NLP, Reiki, Garbhsanskar and life and high performance coaching.",
+    "Dr. Priya Ranjan Sahu is an author, certified NLP practitioner, Reiki Master and Garbhsanskar guide. He is the author of Awaken Your Ultimate High Performance System.",
+  ],
+  image: founder.url,
+} as const;
+
+export const coFounderProfile = {
+  name: "Dibyaranjan Mohanty",
+  designation: "Co-Founder",
+  badge: "DIBYARANJAN MOHANTY · CO-FOUNDER",
+  bio: "The visionary mind behind the concept and original idea of The Wisdom Bharat, Dibyaranjan Mohanty is the backbone of the organisation. His vision, ideas and foundational contribution played a significant role in shaping TWB into a platform dedicated to holistic well-being, personal growth and conscious living. His belief in the vision continues to be an integral part of The Wisdom Bharat's journey.",
+  paragraphs: [
+    "The visionary mind behind the concept and original idea of The Wisdom Bharat, Dibyaranjan Mohanty is the backbone of the organisation.",
+    "His vision, ideas and foundational contribution played a significant role in shaping TWB into a platform dedicated to holistic well-being, personal growth and conscious living. His belief in the vision continues to be an integral part of The Wisdom Bharat's journey.",
+  ],
+  image: coFounder.url,
+} as const;
+
 export const founderAchievements = [
   { label: "Author", detail: "Awaken Your Ultimate High Performance System" },
   { label: "Reiki Master", detail: "Reiki healing and training" },
@@ -668,7 +697,7 @@ export const auraPackages: readonly ServicePackage[] = [
     name: "Introductory AURA Session",
     price: "₹2,006/-",
     priceNumber: 2006,
-    badge: "Special Webinar Offer",
+    badge: "Exclusive Wellness Offer",
     previewSummary: "Personalised counselling, AURA scanning, diagnostic report and a complimentary healing session.",
     inclusions: [
       "AURA Scanning",
